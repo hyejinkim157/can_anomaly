@@ -62,7 +62,7 @@ export default function SettingsPage({
           <h4 style={{ fontSize: '0.95rem', fontWeight: 'bold', color: 'var(--text-main)', borderBottom: '1px solid var(--border-slate)', paddingBottom: '0.75rem', marginBottom: '1.5rem' }}>ccOS 커널 보안 관리 설정 (System Admin)</h4>
           <div className="admin-options-list" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
             
-            <div className="admin-option-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', padding: '1.1rem', borderRadius: '0.75rem', boxShadow: '0 2px 4px rgba(37,99,235,0.02)' }}>
+            <div className="admin-option-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--bg-main)', border: '1px solid var(--border-slate)', padding: '1.1rem', borderRadius: '0.75rem', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}>
               <div className="option-text" style={{ flex: '1', paddingRight: '1rem' }}>
                 <h5 style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--text-main)' }}>침해 감지 비상 경고음 송출</h5>
                 <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>차단 성공 및 CRITICAL 공격 발생 시 관제 데스크에 보안 경고 알람 소리 전개</p>
@@ -72,7 +72,7 @@ export default function SettingsPage({
               </label>
             </div>
 
-            <div className="admin-option-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', padding: '1.1rem', borderRadius: '0.75rem', boxShadow: '0 2px 4px rgba(37,99,235,0.02)' }}>
+            <div className="admin-option-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--bg-main)', border: '1px solid var(--border-slate)', padding: '1.1rem', borderRadius: '0.75rem', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}>
               <div className="option-text" style={{ flex: '1', paddingRight: '1rem' }}>
                 <h5 style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--text-main)' }}>섀도우 버퍼 필터링 활성화</h5>
                 <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>위협 감지 즉시 ccOS 버퍼에서 액티브 드롭 격리 기능 연동</p>
@@ -82,7 +82,7 @@ export default function SettingsPage({
               </label>
             </div>
 
-            <div className="admin-option-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '0.6rem', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', padding: '1.1rem', borderRadius: '0.75rem', boxShadow: '0 2px 4px rgba(37,99,235,0.02)' }}>
+            <div className="admin-option-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: '0.6rem', backgroundColor: 'var(--bg-main)', border: '1px solid var(--border-slate)', padding: '1.1rem', borderRadius: '0.75rem', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}>
               <div className="option-text">
                 <h5 style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--text-main)' }}>백엔드 파이썬 서버 API 엔드포인트 URL</h5>
                 <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.2rem', marginBottom: '0.25rem' }}>FastAPI 서버의 실시간 데이터 연동 Websocket 스트림 주소</p>
@@ -91,9 +91,9 @@ export default function SettingsPage({
                 type="text" 
                 placeholder="ws://localhost:8000/api/can-stream" 
                 defaultValue="ws://localhost:8000/api/can-stream"
-                style={{ backgroundColor: '#ffffff', border: '1px solid #bfdbfe', padding: '0.6rem 0.8rem', borderRadius: '0.5rem', color: 'var(--text-main)', fontSize: '0.75rem', outline: 'none', transition: 'border-color 0.2s' }}
+                style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-slate)', padding: '0.6rem 0.8rem', borderRadius: '0.5rem', color: 'var(--text-main)', fontSize: '0.75rem', outline: 'none', transition: 'border-color 0.2s' }}
                 onFocus={(e) => e.target.style.borderColor = 'var(--color-primary)'}
-                onBlur={(e) => e.target.style.borderColor = '#bfdbfe'}
+                onBlur={(e) => e.target.style.borderColor = 'var(--border-slate)'}
               />
             </div>
 

@@ -23,7 +23,7 @@ export default function DataVisualizationPage({
     return () => document.removeEventListener('click', handler, true);
   }, [downloadMenu]);
 
-  const card = { background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '0.9rem', padding: '1.5rem' };
+  const card = { background: 'var(--bg-card)', border: '1px solid var(--border-slate)', borderRadius: '0.9rem', padding: '1.5rem' };
   const tl = (analysisResult && analysisResult.timeline) || [];
 
   if (!analysisResult) {
@@ -113,7 +113,7 @@ export default function DataVisualizationPage({
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {/* 스택 영역 차트 컴포넌트 */}
         <div style={card}>
-          <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#1e293b', fontWeight: 'bold' }}>
+          <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: 'bold' }}>
             초당 패킷 유형 분포 (Stacked Area)
           </h4>
           <StackedAreaChart analysisResult={analysisResult} />
@@ -125,11 +125,11 @@ export default function DataVisualizationPage({
             const total = tl.reduce((a, p) => a + (p[key] || 0), 0);
             return (
               <div key={key} style={{ ...card, padding: '1rem', borderTop: `3px solid ${color}` }}>
-                <div style={{ fontSize: '0.72rem', color: '#64748b', marginBottom: '0.3rem' }}>{label}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>{label}</div>
                 <div style={{ fontSize: '1.3rem', fontWeight: 'bold', color, fontFamily: 'monospace' }}>
                   {total.toLocaleString()}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: '#94a3b8', marginTop: '0.25rem' }}>패킷 합계</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>패킷 합계</div>
               </div>
             );
           })}

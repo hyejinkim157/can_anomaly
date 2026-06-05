@@ -33,7 +33,7 @@ export default function DetailAnalysisPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [analysisSessionId]);
 
-  const card = { background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '0.9rem', padding: '1.5rem' };
+  const card = { background: 'var(--bg-card)', border: '1px solid var(--border-slate)', borderRadius: '0.9rem', padding: '1.5rem' };
   const totalPages = Math.ceil(anomalyTotal / ANOMALY_PAGE_SIZE);
 
   if (!analysisSessionId) {
@@ -124,7 +124,7 @@ export default function DetailAnalysisPage({
       {/* 필터 + 페이지 컨트롤 */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 'bold' }}>공격 유형</span>
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-main)', fontWeight: 'bold' }}>공격 유형</span>
           <select
             value={anomalyFilter}
             onChange={(e) => {
@@ -135,11 +135,11 @@ export default function DetailAnalysisPage({
             }}
             style={{ 
               fontSize: '0.8rem', 
-              border: '1px solid #e2e8f0', 
+              border: '1px solid var(--border-slate)', 
               borderRadius: '0.4rem', 
               padding: '0.3rem 0.6rem', 
-              color: '#1e293b', 
-              background: '#f8fafc', 
+              color: 'var(--text-main)', 
+              background: 'var(--bg-main)', 
               cursor: 'pointer' 
             }}
           >
@@ -154,9 +154,9 @@ export default function DetailAnalysisPage({
             fontSize: '0.78rem', 
             padding: '0.3rem 0.8rem', 
             borderRadius: '0.4rem', 
-            border: '1px solid #bfdbfe', 
-            background: '#eff6ff', 
-            color: '#1d4ed8', 
+            border: '1px solid var(--border-slate)', 
+            background: 'var(--bg-main)', 
+            color: 'var(--color-primary)', 
             cursor: 'pointer', 
             fontWeight: 'bold' 
           }}
@@ -170,10 +170,10 @@ export default function DetailAnalysisPage({
       <div style={{ ...card, padding: '0', overflow: 'hidden' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
           <thead>
-            <tr style={{ background: '#f1f5f9', borderBottom: '2px solid #e2e8f0' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 'bold', color: '#475569', width: '140px' }}>시각 (초)</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 'bold', color: '#475569' }}>파일명</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 'bold', color: '#475569', width: '110px' }}>공격 유형</th>
+            <tr style={{ background: 'var(--bg-main)', borderBottom: '2px solid var(--border-slate)' }}>
+              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 'bold', color: 'var(--text-muted)', width: '140px' }}>시각 (초)</th>
+              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 'bold', color: 'var(--text-muted)' }}>파일명</th>
+              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 'bold', color: 'var(--text-muted)', width: '110px' }}>공격 유형</th>
             </tr>
           </thead>
           <tbody>
@@ -185,11 +185,11 @@ export default function DetailAnalysisPage({
               </tr>
             ) : (
               anomalyItems.map((item, i) => (
-                <tr key={i} style={{ borderBottom: '1px solid #f1f5f9', background: i % 2 === 0 ? '#ffffff' : '#fafafa' }}>
-                  <td style={{ padding: '0.6rem 1rem', fontFamily: 'monospace', color: '#334155' }}>
+                <tr key={i} style={{ borderBottom: '1px solid var(--border-slate)', background: i % 2 === 0 ? 'var(--bg-card)' : 'rgba(255, 255, 255, 0.015)' }}>
+                  <td style={{ padding: '0.6rem 1rem', fontFamily: 'monospace', color: 'var(--text-main)' }}>
                     {item.timestamp_sec.toFixed(4)}
                   </td>
-                  <td style={{ padding: '0.6rem 1rem', color: '#475569', maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '0.6rem 1rem', color: 'var(--text-main)', maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {item.source_file || '-'}
                   </td>
                   <td style={{ padding: '0.6rem 1rem' }}>
@@ -222,16 +222,16 @@ export default function DetailAnalysisPage({
             style={{ 
               padding: '0.35rem 0.9rem', 
               borderRadius: '0.4rem', 
-              border: '1px solid #e2e8f0', 
-              background: anomalyPage === 0 ? '#f8fafc' : '#ffffff', 
-              color: anomalyPage === 0 ? '#94a3b8' : '#1e293b', 
+              border: '1px solid var(--border-slate)', 
+              background: anomalyPage === 0 ? 'var(--bg-main)' : 'var(--bg-card)', 
+              color: anomalyPage === 0 ? 'var(--text-muted)' : 'var(--text-main)', 
               cursor: anomalyPage === 0 ? 'default' : 'pointer', 
               fontSize: '0.8rem' 
             }}
           >
             이전
           </button>
-          <span style={{ fontSize: '0.8rem', color: '#475569' }}>
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-main)' }}>
             {anomalyPage + 1} / {totalPages} 페이지 ({anomalyTotal.toLocaleString()}건)
           </span>
           <button
@@ -244,9 +244,9 @@ export default function DetailAnalysisPage({
             style={{ 
               padding: '0.35rem 0.9rem', 
               borderRadius: '0.4rem', 
-              border: '1px solid #e2e8f0', 
-              background: anomalyPage >= totalPages - 1 ? '#f8fafc' : '#ffffff', 
-              color: anomalyPage >= totalPages - 1 ? '#94a3b8' : '#1e293b', 
+              border: '1px solid var(--border-slate)', 
+              background: anomalyPage >= totalPages - 1 ? 'var(--bg-main)' : 'var(--bg-card)', 
+              color: anomalyPage >= totalPages - 1 ? 'var(--text-muted)' : 'var(--text-main)', 
               cursor: anomalyPage >= totalPages - 1 ? 'default' : 'pointer', 
               fontSize: '0.8rem' 
             }}

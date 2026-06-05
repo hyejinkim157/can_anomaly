@@ -39,9 +39,9 @@ export default function FileValidationPage({ analysisResult }) {
   const dist = getClassDist();
   const distTotal = Object.values(dist).reduce((a, b) => a + b, 0);
 
-  const card = { background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '0.9rem', padding: '1.5rem' };
+  const card = { background: 'var(--bg-card)', border: '1px solid var(--border-slate)', borderRadius: '0.9rem', padding: '1.5rem' };
   const cellColor = (val, rowSum, isDiag) => {
-    if (!rowSum) return '#f8fafc';
+    if (!rowSum) return 'var(--bg-main)';
     const r = val / rowSum;
     const base = isDiag ? '16,185,129' : '239,68,68';
     return `rgba(${base}, ${(0.08 + r * 0.8).toFixed(3)})`;
@@ -62,10 +62,10 @@ export default function FileValidationPage({ analysisResult }) {
         return (
           <div key={type} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <span style={{ width: '64px', fontSize: '0.78rem', fontWeight: 'bold', color: ATTACK_COLORS[type] }}>{type}</span>
-            <div style={{ flex: 1, background: '#f1f5f9', borderRadius: '4px', height: '14px', overflow: 'hidden' }}>
+            <div style={{ flex: 1, background: 'var(--bg-main)', borderRadius: '4px', height: '14px', overflow: 'hidden' }}>
               <div style={{ width: `${pct}%`, height: '100%', background: ATTACK_COLORS[type], transition: 'width 0.3s ease' }} />
             </div>
-            <span style={{ width: '110px', textAlign: 'right', fontSize: '0.75rem', color: '#475569' }}>{pct.toFixed(2)}% ({fmtCount(v)})</span>
+            <span style={{ width: '110px', textAlign: 'right', fontSize: '0.75rem', color: 'var(--text-main)' }}>{pct.toFixed(2)}% ({fmtCount(v)})</span>
           </div>
         );
       })}
@@ -84,8 +84,8 @@ export default function FileValidationPage({ analysisResult }) {
       const tn = total - tp - fn - fp;
       const box = (v, bg, lbl) => (
         <div style={{ background: bg, borderRadius: '6px', padding: '0.6rem', textAlign: 'center' }}>
-          <div style={{ fontSize: '0.6rem', color: '#475569' }}>{lbl}</div>
-          <div style={{ fontSize: '1rem', fontWeight: 'bold', color: '#1e293b' }}>{fmtCount(v)}</div>
+          <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{lbl}</div>
+          <div style={{ fontSize: '1rem', fontWeight: 'bold', color: 'var(--text-main)' }}>{fmtCount(v)}</div>
         </div>
       );
       return (
@@ -111,15 +111,15 @@ export default function FileValidationPage({ analysisResult }) {
 
       {mode === 'none' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div style={{ ...card, borderLeft: '4px solid #f59e0b' }}>
-            <h4 style={{ margin: 0, color: '#b45309', fontSize: '0.95rem' }}>⚠ 정답 라벨이 없어 정량 검증이 불가합니다.</h4>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem', color: '#64748b' }}>
+          <div style={{ ...card, borderLeft: '4px solid var(--color-warning)' }}>
+            <h4 style={{ margin: 0, color: 'var(--color-warning)', fontSize: '0.95rem' }}>⚠ 정답 라벨이 없어 정량 검증이 불가합니다.</h4>
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               업로드 파일에 label(0~4) / attack / Flag(R·T) 컬럼이 없어 혼동행렬·오탐율을 계산할 수 없습니다.
               아래는 모델의 예측 클래스 분포입니다.
             </p>
           </div>
           <div style={card}>
-            <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#1e293b' }}>예측 클래스 분포</h4>
+            <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: 'var(--text-main)' }}>예측 클래스 분포</h4>
             {renderDistBars(['DoS', 'Fuzzy', 'Gear', 'RPM'])}
           </div>
         </div>
@@ -140,14 +140,14 @@ export default function FileValidationPage({ analysisResult }) {
           {/* 5x5 혼동행렬 (full) */}
           {mode === 'full' && matrix && (
             <div style={card}>
-              <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#1e293b' }}>혼동행렬 (5×5) — 행: 실제, 덤: 예측</h4>
+              <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: 'var(--text-main)' }}>혼동행렬 (5×5) — 행: 실제, 덤: 예측</h4>
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ borderCollapse: 'collapse', fontSize: '0.8rem', minWidth: '480px' }}>
                   <thead>
                     <tr>
-                      <th style={{ padding: '6px 10px', color: '#64748b' }}>실제＼예측</th>
+                      <th style={{ padding: '6px 10px', color: 'var(--text-muted)' }}>실제＼예측</th>
                       {labels.map((l) => (
-                        <th key={l} style={{ padding: '6px 10px', color: ATTACK_COLORS[l] || '#1e293b', fontWeight: 'bold' }}>{l}</th>
+                        <th key={l} style={{ padding: '6px 10px', color: ATTACK_COLORS[l] || 'var(--text-main)', fontWeight: 'bold' }}>{l}</th>
                       ))}
                     </tr>
                   </thead>
@@ -156,9 +156,9 @@ export default function FileValidationPage({ analysisResult }) {
                       const rowSum = row.reduce((a, b) => a + b, 0);
                       return (
                         <tr key={i}>
-                          <td style={{ padding: '6px 10px', fontWeight: 'bold', color: ATTACK_COLORS[labels[i]] || '#1e293b' }}>{labels[i]}</td>
+                          <td style={{ padding: '6px 10px', fontWeight: 'bold', color: ATTACK_COLORS[labels[i]] || 'var(--text-main)' }}>{labels[i]}</td>
                           {row.map((val, j) => (
-                            <td key={j} style={{ padding: '6px 10px', textAlign: 'center', background: cellColor(val, rowSum, i === j), border: '1px solid #e2e8f0', fontWeight: i === j ? 'bold' : 'normal', color: '#1e293b' }}>
+                            <td key={j} style={{ padding: '6px 10px', textAlign: 'center', background: cellColor(val, rowSum, i === j), border: '1px solid var(--border-slate)', fontWeight: i === j ? 'bold' : 'normal', color: 'var(--text-main)' }}>
                               {fmtCount(val)}
                             </td>
                           ))}
@@ -186,11 +186,11 @@ export default function FileValidationPage({ analysisResult }) {
           {mode === 'binary' && cm.binary && (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
               <div style={card}>
-                <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#1e293b' }}>혼동행렬 (2×2) — 정상 / 공격</h4>
+                <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: 'var(--text-main)' }}>혼동행렬 (2×2) — 정상 / 공격</h4>
                 <table style={{ borderCollapse: 'collapse', fontSize: '0.82rem', width: '100%' }}>
                   <thead>
                     <tr>
-                      <th style={{ padding: '6px', color: '#64748b' }}>실제＼예측</th>
+                      <th style={{ padding: '6px', color: 'var(--text-muted)' }}>실제＼예측</th>
                       <th style={{ padding: '6px', color: '#10b981' }}>정상</th>
                       <th style={{ padding: '6px', color: '#ef4444' }}>공격</th>
                     </tr>
@@ -198,20 +198,20 @@ export default function FileValidationPage({ analysisResult }) {
                   <tbody>
                     <tr>
                       <td style={{ padding: '6px', fontWeight: 'bold', color: '#10b981' }}>정상</td>
-                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(16,185,129,0.18)', border: '1px solid #e2e8f0', fontWeight: 'bold' }}>{fmtCount(cm.binary.tn)}<div style={{ fontSize: '0.6rem', color: '#475569' }}>TN</div></td>
-                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(239,68,68,0.15)', border: '1px solid #e2e8f0' }}>{fmtCount(cm.binary.fp)}<div style={{ fontSize: '0.6rem', color: '#475569' }}>FP (오탐)</div></td>
+                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(16,185,129,0.18)', border: '1px solid var(--border-slate)', fontWeight: 'bold' }}>{fmtCount(cm.binary.tn)}<div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>TN</div></td>
+                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(239,68,68,0.15)', border: '1px solid var(--border-slate)' }}>{fmtCount(cm.binary.fp)}<div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>FP (오탐)</div></td>
                     </tr>
                     <tr>
                       <td style={{ padding: '6px', fontWeight: 'bold', color: '#ef4444' }}>공격</td>
-                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(239,68,68,0.15)', border: '1px solid #e2e8f0' }}>{fmtCount(cm.binary.fn)}<div style={{ fontSize: '0.6rem', color: '#475569' }}>FN (미탐)</div></td>
-                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(16,185,129,0.18)', border: '1px solid #e2e8f0', fontWeight: 'bold' }}>{fmtCount(cm.binary.tp)}<div style={{ fontSize: '0.6rem', color: '#475569' }}>TP (정탐)</div></td>
+                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(239,68,68,0.15)', border: '1px solid var(--border-slate)' }}>{fmtCount(cm.binary.fn)}<div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>FN (미탐)</div></td>
+                      <td style={{ padding: '10px', textAlign: 'center', background: 'rgba(16,185,129,0.18)', border: '1px solid var(--border-slate)', fontWeight: 'bold' }}>{fmtCount(cm.binary.tp)}<div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>TP (정탐)</div></td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <div style={card}>
-                <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#1e293b' }}>공격 프레임의 유형별 예측 분포</h4>
-                <p style={{ fontSize: '0.7rem', color: '#94a3b8', margin: '0 0 0.8rem' }}>* 이진 라벨이라 실제 공격 유형은 알 수 없어 모델 예측 분포만 표시합니다.</p>
+                <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: 'var(--text-main)' }}>공격 프레임의 유형별 예측 분포</h4>
+                <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', margin: '0 0 0.8rem' }}>* 이진 라벨이라 실제 공격 유형은 알 수 없어 모델 예측 분포만 표시합니다.</p>
                 {renderDistBars(['DoS', 'Fuzzy', 'Gear', 'RPM'])}
               </div>
             </div>
@@ -220,10 +220,10 @@ export default function FileValidationPage({ analysisResult }) {
           {/* per-class precision/recall/f1 (full) */}
           {mode === 'full' && mt.per_class && mt.per_class.length > 0 && (
             <div style={card}>
-              <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: '#1e293b' }}>클래스별 정밀도 / 재현율 / F1</h4>
+              <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', color: 'var(--text-main)' }}>클래스별 정밀도 / 재현율 / F1</h4>
               <table style={{ borderCollapse: 'collapse', fontSize: '0.8rem', width: '100%' }}>
                 <thead>
-                  <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b' }}>
+                  <tr style={{ borderBottom: '2px solid var(--border-slate)', color: 'var(--text-muted)' }}>
                     <th style={{ padding: '6px 10px', textAlign: 'left' }}>클래스</th>
                     <th style={{ padding: '6px 10px' }}>Precision</th>
                     <th style={{ padding: '6px 10px' }}>Recall</th>
@@ -234,14 +234,14 @@ export default function FileValidationPage({ analysisResult }) {
                 </thead>
                 <tbody>
                   {mt.per_class.map((p) => (
-                    <tr key={p.label} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '6px 10px', fontWeight: 'bold', color: ATTACK_COLORS[p.label] || '#1e293b' }}>{p.label}</td>
+                    <tr key={p.label} style={{ borderBottom: '1px solid var(--border-slate)' }}>
+                      <td style={{ padding: '6px 10px', fontWeight: 'bold', color: ATTACK_COLORS[p.label] || 'var(--text-main)' }}>{p.label}</td>
                       <td style={{ padding: '6px 10px', textAlign: 'center' }}>{(p.precision * 100).toFixed(1)}%</td>
                       <td style={{ padding: '6px 10px', textAlign: 'center' }}>{(p.recall * 100).toFixed(1)}%</td>
                       <td style={{ padding: '6px 10px', textAlign: 'center', fontWeight: 'bold' }}>{(p.f1 * 100).toFixed(1)}%</td>
-                      <td style={{ padding: '6px 10px', textAlign: 'center', color: '#64748b' }}>{fmtCount(p.support)}</td>
+                      <td style={{ padding: '6px 10px', textAlign: 'center', color: 'var(--text-muted)' }}>{fmtCount(p.support)}</td>
                       <td style={{ padding: '6px 10px' }}>
-                        <div style={{ background: '#f1f5f9', borderRadius: '4px', height: '12px', overflow: 'hidden' }}>
+                        <div style={{ background: 'var(--bg-main)', borderRadius: '4px', height: '12px', overflow: 'hidden' }}>
                           <div style={{ width: `${p.f1 * 100}%`, height: '100%', background: ATTACK_COLORS[p.label] || '#3b82f6' }} />
                         </div>
                       </td>

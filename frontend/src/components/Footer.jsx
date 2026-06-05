@@ -10,7 +10,7 @@ export default function Footer() {
       letterSpacing: '0.05em',
       fontFamily: 'monospace',
       borderTop: '1px solid var(--border-slate)',
-      backgroundColor: '#ffffff',
+      backgroundColor: 'var(--bg-main)',
       width: '100%'
     }}>
       RT-ADS SECURE TERMINAL V4.2.0 • RESTRICTED ACCESS

@@ -10,16 +10,19 @@
 
 /* 전역 디자인 토큰 (CSS 변수 정의 - 색상 및 애니메이션) */
 :root {
-  --bg-main: #f8fafc;         /* 세련되고 눈이 편안한 은은한 연회색/오프화이트 캔버스 배경 */
-  --bg-sidebar: #002c5f;      /* 현대자동차 공식 프리미엄 딥 블루 사이드바 */
-  --bg-card: #ffffff;         /* 캔버스 위에 플로팅되는 맑고 명확한 순백색 카드 */
-  --border-slate: #e2e8f0;    /* 극도로 얇고 품격 있는 은은한 경계선 */
-  --color-primary: #002c5f;   /* 현대자동차 시그니처 딥 블루 */
-  --color-warning: #f97316;   /* 선명하고 명확한 오렌지 (의심 신호) */
-  --color-critical: #ef4444;  /* 가시성이 뛰어난 맑고 강렬한 레드 (차단/공격) */
-  --color-success: #10b981;   /* 영롱하고 편안한 에메랄드 그린 (정상 상태) */
-  --text-main: #0f172a;       /* 가장 또렷하고 명확한 딥 블랙 본문 텍스트 */
-  --text-muted: #334155;      /* [연한 회색 전면 금지] 품격 있는 다크 차콜 서브 텍스트 */
+  --bg-main: #0B0F19;
+  --bg-card: #111827;
+  --bg-sidebar: #060A13;
+  --border-slate: #1F2937;
+  
+  --color-primary: #002C5F;
+  --color-accent: #00AAD2;
+  --color-warning: #F59E0B;
+  --color-critical: #EF4444;
+  --color-success: #22C55E;
+  
+  --text-main: #E5E7EB;
+  --text-muted: #9CA3AF;
 }
 
 /* 기본 레이아웃 및 폰트 세팅 */
@@ -35,6 +38,254 @@ body {
   font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
+}
+
+/* 스크롤바 미니멀화 */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-slate);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* 1. 글로벌 레이아웃 */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg-main);
+}
+
+/* 2. Flat UI 카드 컴포넌트 */
+.flat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-slate);
+  box-shadow: none;
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  height: 100%;
+}
+
+.flat-card-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-slate);
+  padding-bottom: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 3. 모니터링 테이블 */
+.flat-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-slate);
+  border-radius: 2px;
+}
+
+.flat-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.78rem;
+}
+
+.flat-table th {
+  background-color: rgba(255, 255, 255, 0.005);
+  border-bottom: 1px solid var(--border-slate);
+  color: var(--text-muted);
+  padding: 0.45rem 0.6rem;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.flat-table td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border-slate);
+  color: var(--text-main);
+  font-family: monospace;
+}
+
+.flat-table tr:last-child td {
+  border-bottom: none;
+}
+
+.flat-table tr.attack-row {
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.flat-table tr.attack-row:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.flat-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* 배지 종류 */
+.flat-badge {
+  padding: 0.1rem 0.3rem;
+  border-radius: 2px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.flat-badge.success {
+  background-color: rgba(34, 197, 94, 0.08);
+  border: 1px solid var(--color-success);
+  color: #4ADE80;
+}
+
+.flat-badge.warning {
+  background-color: rgba(245, 158, 11, 0.08);
+  border: 1px solid var(--color-warning);
+  color: #FBBF24;
+}
+
+.flat-badge.critical {
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid var(--color-critical);
+  color: #F87171;
+}
+
+.flat-badge.neutral {
+  background-color: rgba(75, 85, 99, 0.08);
+  border: 1px solid #4B5563;
+  color: #9CA3AF;
+}
+
+/* 4. 12컬럼 그리드 시스템 */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.col-1  { grid-column: span 1;  }
+.col-2  { grid-column: span 2;  }
+.col-3  { grid-column: span 3;  }
+.col-4  { grid-column: span 4;  }
+.col-5  { grid-column: span 5;  }
+.col-6  { grid-column: span 6;  }
+.col-7  { grid-column: span 7;  }
+.col-8  { grid-column: span 8;  }
+.col-9  { grid-column: span 9;  }
+.col-10 { grid-column: span 10; }
+.col-11 { grid-column: span 11; }
+.col-12 { grid-column: span 12; }
+
+/* 5. 콤팩트 카드 컴포넌트 */
+.metric-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-slate);
+  box-shadow: none;
+  border-radius: 10px;
+  padding: 0.8rem 0.65rem;
+  height: 100%;
+}
+
+.metric-box-icon {
+  background-color: rgba(255, 255, 255, 0.005);
+  border: 1px solid var(--border-slate);
+  padding: 0.55rem;
+  border-radius: 3px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-box-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.metric-box-text .label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-box-text .value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+/* 6. Form UI */
+.flat-input {
+  background-color: rgba(255, 255, 255, 0.005);
+  border: 1px solid var(--border-slate);
+  color: var(--text-main);
+  padding: 0.35rem 0.55rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.flat-input:focus {
+  border-color: var(--color-accent);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.flat-select {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-slate);
+  color: var(--text-main);
+  padding: 0.35rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.flat-button {
+  background-color: var(--color-primary);
+  border: 1px solid var(--border-slate);
+  color: #FFFFFF;
+  padding: 0.35rem 0.65rem;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.flat-button:hover {
+  background-color: var(--border-slate);
+}
+
+.flat-button.secondary {
+  background-color: transparent;
+  border-color: var(--border-slate);
+  color: var(--text-main);
+}
+
+.flat-button.secondary:hover {
+  background-color: rgba(255, 255, 255, 0.015);
 }
 
 /* --- 1. [화면 1] 로그인 화면 클래스 --- */
@@ -113,7 +364,7 @@ body {
 
 .input-field {
   width: 100%;
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
   border: 1px solid var(--border-slate);
   color: var(--text-main);
   padding: 0.85rem 1rem 0.85rem 2.5rem;
@@ -125,7 +376,7 @@ body {
 
 .input-field:focus {
   border-color: var(--color-primary);
-  background-color: #ffffff;
+  background-color: var(--bg-card);
 }
 
 .password-toggle-btn {
@@ -550,7 +801,7 @@ body {
 }
 
 .progress-container {
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
   border: 1px solid var(--border-slate);
   border-radius: 0.75rem;
   padding: 0.75rem;
@@ -653,7 +904,7 @@ body {
 
 .tab-container {
   display: flex;
-  background-color: #f1f5f9;
+  background-color: var(--bg-main);
   padding: 0.25rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border-slate);
@@ -680,7 +931,7 @@ body {
 
 .chart-display-area {
   height: 220px;
-  background-color: #f8fafc;
+  background-color: var(--bg-main);
   border-radius: 0.75rem;
   border: 1px solid var(--border-slate);
   padding: 1rem;
@@ -1170,7 +1421,7 @@ body {
 
 /* 하부 보조 컴포넌트들의 화사한 라이트 테마 대응 스타일 */
 .subsystem-item, .rule-item, .perf-item, .ccos-alert-box {
-  background-color: #f8fafc !important;
+  background-color: var(--bg-main) !important;
   border: 1px solid var(--border-slate) !important;
 }
 
@@ -1187,12 +1438,12 @@ body {
 }
 
 .topology-canvas-container {
-  background-color: #f8fafc !important;
+  background-color: var(--bg-main) !important;
   border: 1px solid var(--border-slate) !important;
 }
 
 .scatter-plot-canvas svg {
-  background-color: #ffffff !important;
+  background-color: var(--bg-card) !important;
   border: 1px solid var(--border-slate) !important;
 }
 
@@ -1465,38 +1716,38 @@ body {
   border: 1px solid var(--border-slate) !important;
   border-radius: 8px !important;
   box-shadow: none !important;
-  background-color: #ffffff !important;
+  background-color: var(--bg-card) !important;
 }
 .can-traffic-table th {
-  background-color: #f8fafc !important; /* 현대적인 오프화이트/슬레이트50 헤더 */
+  background-color: var(--bg-main) !important; /* 현대적인 오프화이트/슬레이트50 헤더 */
   color: var(--text-main) !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
   border-bottom: 1px solid var(--border-slate) !important;
 }
 .can-traffic-table td {
-  border-bottom: 1px solid #f1f5f9 !important;
+  border-bottom: 1px solid var(--border-slate) !important;
   color: var(--text-main) !important;
 }
 .can-traffic-table tr:nth-child(even) {
-  background-color: #f8fafc !important; /* 극도로 세련된 연회색 제브라 톤 */
+  background-color: rgba(255, 255, 255, 0.015) !important; /* 극도로 세련된 연회색 제브라 톤 */
 }
 .can-traffic-table tr:nth-child(odd) {
-  background-color: #ffffff !important;
+  background-color: var(--bg-card) !important;
 }
 .can-traffic-table tr.normal-row:hover {
-  background-color: #f1f5f9 !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
 }
 
 /* 타 탭 내 서브 컴포넌트(규칙, 성능아이템) 단정화 */
 .subsystem-item, .rule-item, .perf-item, .ccos-alert-box {
-  background-color: #ffffff !important;
+  background-color: var(--bg-card) !important;
   border: 1px solid var(--border-slate) !important;
   border-radius: 8px !important;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02) !important;
 }
 .topology-canvas-container, .scatter-plot-canvas svg {
-  background-color: #ffffff !important;
+  background-color: var(--bg-card) !important;
   border: 1px solid var(--border-slate) !important;
   border-radius: 10px !important;
 }
@@ -1635,15 +1886,15 @@ body {
 
 /* 5. 첨부파일 업로드 다이어그램 (시안.png의 점선 및 블루버튼 재현) */
 .upload-card {
-  border: 1px solid #e5e7eb !important;
-  background-color: #ffffff !important;
+  border: 1px solid var(--border-slate) !important;
+  background-color: var(--bg-card) !important;
   border-radius: 12px !important;
   padding: 1.5rem !important;
 }
 
 .dropzone {
-  border: 2px dashed #bfdbfe !important; /* 미려한 연하늘 점선 테두리 */
-  background-color: #f8fafc !important;
+  border: 2px dashed var(--border-slate) !important; /* 미려한 연하늘 점선 테두리 */
+  background-color: var(--bg-main) !important;
   border-radius: 8px !important;
   padding: 1.5rem 1rem !important;
   display: flex;
@@ -1654,12 +1905,12 @@ body {
 }
 
 .dropzone:hover {
-  background-color: #f0f7ff !important;
-  border-color: #0072f5 !important;
+  background-color: rgba(0, 98, 255, 0.08) !important;
+  border-color: var(--color-primary) !important;
 }
 
 .btn-upload-action {
-  background: #002c5f !important; /* 시안.png 구조 기반 메뉴 배경색과 동일화 */
+  background: var(--color-primary) !important; /* 시안.png 구조 기반 메뉴 배경색과 동일화 */
   color: #ffffff !important;
   font-weight: 700 !important;
   font-size: 0.75rem !important;
@@ -1709,8 +1960,8 @@ body {
 }
 
 .metric-card {
-  background-color: #f8fafc !important; /* 시안.png의 은은한 연하늘/회색 카드 */
-  border: 1px solid #e2e8f0 !important;
+  background-color: var(--bg-card) !important; /* 시안.png의 은은한 연하늘/회색 카드 */
+  border: 1px solid var(--border-slate) !important;
   border-radius: 10px !important;
   padding: 1.25rem 1rem !important;
   display: flex;
@@ -1724,9 +1975,9 @@ body {
 }
 
 .metric-card:hover {
-  background-color: #f1f5f9 !important;
+  background-color: rgba(255, 255, 255, 0.03) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
 .metric-icon-wrapper {
@@ -1875,7 +2126,7 @@ body {
 }
 
 .scatter-plot-canvas svg {
-  background-color: #f8fafc !important; /* 차트 내부 연한색 백그라운드로 영역 명확히 분리 */
+  background-color: var(--bg-main) !important; /* 차트 내부 연한색 백그라운드로 영역 명확히 분리 */
   border: 1px solid var(--border-slate) !important;
   border-radius: 8px !important;
 }

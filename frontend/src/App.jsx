@@ -8,8 +8,8 @@ import TrafficMonitoringPage from "./pages/TrafficMonitoringPage";
 import DetailAnalysisPage from "./pages/DetailAnalysisPage";
 import HistoryPage from "./pages/HistoryPage";
 import FileValidationPage from "./pages/FileValidationPage";
-import DataVisualizationPage from "./pages/DataVisualizationPage";
 import SettingsPage from "./pages/SettingsPage";
+import logoBiBlack from "../image/logo_bi_black.png";
 
 /* 
 ========================================================================
@@ -967,17 +967,28 @@ export default function App() {
         ========================================================================
       */}
       {!isLoggedIn ? (
-        <div className="login-screen">
+        <div className="login-screen" style={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', width: '100%', margin: 0, padding: 0, overflow: 'hidden' }}>
           {/* 상단 보안 모니터링 라벨 */}
-          <div className="login-header-label">
+          <div className="login-header-label" style={{ position: 'absolute', top: '2rem', left: '2rem' }}>
             <span>SYSTEM_STATUS: SECURE_INITIALIZING</span>
           </div>
 
           {/* 중앙 로그인 카드 */}
-          <div className="login-card">
+          <div className="login-card" style={{ margin: 0 }}>
             {/* 로고 영역 */}
-            <div className="login-logo">
-              <h1>RT-ADS</h1>
+            <div className="login-logo" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '110px', overflow: 'hidden', marginBottom: '1.5rem', position: 'relative' }}>
+              <img 
+                src={logoBiBlack} 
+                alt="RT-ADS Logo" 
+                style={{ 
+                  width: '320px', 
+                  height: 'auto', 
+                  objectFit: 'contain', 
+                  mixBlendMode: 'screen',
+                  marginTop: '-10px',
+                  display: 'block'
+                }} 
+              />
             </div>
 
             {/* 조건부 렌더링에 따른 서브 로그인 폼 (시안 및 기증 기능 연동) */}
@@ -1199,7 +1210,7 @@ export default function App() {
           {/* 푸터 저작권 라벨 */}
           <div
             className="login-header-label"
-            style={{ textAlign: "center", fontSize: "10px" }}
+            style={{ textAlign: "center", fontSize: "10px", position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)', width: '100%' }}
           >
             RT-ADS SECURE TERMINAL V4.2.0 • RESTRICTED ACCESS
           </div>
@@ -1251,12 +1262,21 @@ export default function App() {
               currentMenu={currentMenu}
               threatLevel={threatLevel}
               currentTime={currentTime}
+              simState={simState}
+              isPlaying={isPlaying}
+              handlePlayPause={handlePlayPause}
+              handleReplay={handleReplay}
+              handleFileChange={handleFileChange}
+              fileInputRef={fileInputRef}
+              uploadedFileName={uploadedFileName}
+              totalNormalCount={totalNormalCount}
+              totalAttackCount={totalAttackCount}
             />
 
             {/* 본문 페이지 뷰 */}
             <main
-              className="main-content"
-              style={{ flex: 1, padding: "2rem", overflowY: "auto" }}
+              className="content-body"
+              style={{ flex: 1, padding: "0.5rem", paddingTop: "0px", overflowY: "auto" }}
             >
               {currentMenu === "HOME" && (
                 <DashboardPage
@@ -1279,6 +1299,8 @@ export default function App() {
                   handlePlayPause={handlePlayPause}
                   handleReplay={handleReplay}
                   analysisResult={analysisResult}
+                  totalNormalCount={totalNormalCount}
+                  totalAttackCount={totalAttackCount}
                 />
               )}
               {currentMenu === "CAN_TRAFFIC" && (
@@ -1332,13 +1354,6 @@ export default function App() {
               )}
               {currentMenu === "FILE_VALIDATION" && (
                 <FileValidationPage analysisResult={analysisResult} />
-              )}
-              {currentMenu === "DATA_VISUALIZATION" && (
-                <DataVisualizationPage
-                  analysisResult={analysisResult}
-                  analysisSessionId={analysisSessionId}
-                  downloadExport={downloadExport}
-                />
               )}
               {currentMenu === "SETTING" && (
                 <SettingsPage
